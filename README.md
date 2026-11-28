@@ -36,6 +36,14 @@ flowchart LR
 - **ComplianceEvaluationAgent**: Computes compliance status (`COMPLIANT`, `PARTIALLY_COMPLIANT`, `NON_COMPLIANT`) and confidence scores with source citations.
 - **EvidenceVerificationAgent**: Adversarial verification pass that flags unsupported claims (`NEEDS_REVIEW`) to prevent LLM hallucinations and enforce audit trails.
 
+## Live Execution Screenshots
+
+### 1. MCP + A2A Asynchronous Insurance Claims Adjudication
+![MCP + A2A Claims Live Run](screenshots/mcp_claims_live.png)
+
+### 2. Enterprise RFP Compliance AI (Agentic RAG + LangGraph) & Pytest Suite
+![RFP Compliance Audit & Tests](screenshots/rfp_compliance_live.png)
+
 ## Quickstart
 
 ```bash
