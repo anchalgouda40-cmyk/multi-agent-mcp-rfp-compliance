@@ -5,9 +5,11 @@ import asyncio
 from src.mcp_claims.claims_system import ClaimRequest, build_default_orchestrator
 from src.rfp_compliance.compliance_system import (
     ComplianceResult,
+    DocumentChunk,
     EvidenceVerificationAgent,
     run_demo,
 )
+from src.rfp_compliance.graph_workflow import StatefulComplianceGraph
 
 
 def test_mcp_a2a_claims_adjudication() -> None:
@@ -58,3 +60,24 @@ def test_agentic_rag_rfp_compliance_audit() -> None:
     )
     checked = verifier.verify(hallucinated)
     assert checked.status == "NEEDS_REVIEW"
+
+
+def test_stateful_langgraph_style_compliance_workflow() -> None:
+    submittals = [
+        DocumentChunk(
+            chunk_id="SUB-1",
+            source_file="PowerSpec.pdf",
+            section="UPS Power",
+            content="Galaxy VX UPS provides 99.1% efficiency and N+1 redundancy.",
+            page_number=4,
+        )
+    ]
+    graph = StatefulComplianceGraph(submittals)
+    out = graph.run("Power: UPS efficiency >98.5% with N+1 redundancy.")
+    assert len(out["results"]) == 1
+    assert out["results"][0].status == "COMPLIANT"
+    assert [s["node"] for s in out["trace_spans"]] == [
+        "extract_clauses",
+        "retrieve_and_evaluate",
+        "adversarial_verify",
+    ]
